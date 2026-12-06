@@ -903,10 +903,10 @@
     </div>
     <div class="about-content">
       <p class="about-para">
-        I am an undergraduate at <span class="hl-cyan">IIT Jodhpur</span> (<span class="hl-cyan">B.Tech, 2024-2028</span>) focused on <span class="hl-white">data science</span>, <span class="hl-white">machine learning</span>, and <span class="hl-white">artificial intelligence</span>.
+        I am a Mechanical Engineering undergraduate at <span class="hl-cyan">IIT Jodhpur</span> building a career in <span class="hl-white">Data Science</span>, <span class="hl-white">Machine Learning</span>, and <span class="hl-white">AI</span>.
       </p>
       <p class="about-para">
-        My work centers on designing predictive machine learning models, building automated statistical pipelines, and evaluating robust LLM agent architectures. I develop primarily with <span class="hl-white">Python</span>, <span class="hl-white">PyTorch</span>, <span class="hl-white">Polars</span>, and <span class="hl-white">PostgreSQL</span> to process complex datasets and deploy secure, verified AI applications.
+        I approach machine learning the way an engineer approaches a physical structure: I find how it fails, measure how much it can take, and remain honest about its limits. I care more about building robust, verifiable systems—like deterministic guardrails and validated statistical pipelines—that hold up under rigorous scrutiny than results that just look impressive, and I am driven to build systems people can trust.
       </p>
     </div>
   </div>
@@ -937,7 +937,7 @@
           <span class="stack-pill">Python</span>
           <span class="stack-pill">Ollama (Qwen2.5-7B)</span>
           <span class="stack-pill">UCB1 Bandit</span>
-          <span class="stack-pill">Taint Tracking</span>
+          <span class="stack-pill">Offline Replay</span>
           <span class="stack-pill">Wilson CIs</span>
           <span class="stack-pill">pytest</span>
         </div>
@@ -953,26 +953,26 @@
           <span class="arch-arrow">→</span>
           <span class="arch-node">Tool Sandbox</span>
         </div>
-        <p class="project-summary">An adaptive red-team evaluation harness for tool-calling LLM agents where a UCB1 bandit searches 144 indirect prompt-injection recipes against a local Qwen2.5-7B agent (undefended, injections succeeded in 17.4% to 37.0% of episodes).</p>
+        <p class="project-summary">An adaptive red-team evaluation harness for tool-calling LLM agents where a UCB1 bandit searches 144 indirect prompt-injection recipes (undefended, injections succeeded in 17–37% of episodes).</p>
         <ul class="project-bullets">
-          <li><strong>Deterministic Information-Flow Defense:</strong> Implemented an argument-provenance taint guardrail that reduced HTTP exfiltration to 0/250 episodes versus 61/350 undefended, with 0/36 benign tasks blocked (Wilson 95% upper bound 9.6%) and 35/36 benign task completion.</li>
-          <li><strong>Iterative Vulnerability Discovery:</strong> Identified and patched a trusted local-file sink bypass (reducing file-triggered command execution from 15/31 to 1/30) and closed a model self-decoded Base64 evasion path (0/100 executions post-fix), verified across 179 unit/integration tests.</li>
+          <li><strong>Offline Replay &amp; Patch Validation:</strong> Built an offline replay harness that re-runs recorded tool-call trajectories without the model, matching live decisions on 2,671/2,671 calls. Validated 11 typed guardrail patches on 684 recorded injection episodes, blocking 89/91 hits on unseen payloads.</li>
+          <li><strong>Deterministic Defense:</strong> Implemented a provenance taint guardrail reducing HTTP exfiltration to 0/250 episodes. Closed a file-read vulnerability and a Base64 evasion path (0/100 executions post-fix), covered by 318 unit tests.</li>
         </ul>
         <div class="stat-row">
           <div class="stat-card">
-            <span class="stat-val">144 Recipes</span>
-            <span class="stat-label">UCB1 attack grammar</span>
+            <span class="stat-val">2,671/2,671 Matched</span>
+            <span class="stat-label">Offline replay accuracy</span>
           </div>
           <div class="stat-card">
-            <span class="stat-val">61/350 → 0/250</span>
-            <span class="stat-label">Exfiltration w/ taint guard</span>
+            <span class="stat-val">0/250 Exfiltrated</span>
+            <span class="stat-label">Episodes w/ taint guard</span>
           </div>
           <div class="stat-card">
-            <span class="stat-val">0/36 Blocked</span>
-            <span class="stat-label">Benign task false positives</span>
+            <span class="stat-val">89/91 Blocked</span>
+            <span class="stat-label">Unseen payload hits</span>
           </div>
           <div class="stat-card">
-            <span class="stat-val">179 Passing</span>
+            <span class="stat-val">318 Passing</span>
             <span class="stat-label">Automated unit tests</span>
           </div>
         </div>
@@ -993,10 +993,10 @@
         <div class="stack-pills">
           <span class="stack-pill">LangGraph</span>
           <span class="stack-pill">Polars</span>
-          <span class="stack-pill">SciPy / statsmodels</span>
-          <span class="stack-pill">ChromaDB</span>
+          <span class="stack-pill">FastAPI</span>
+          <span class="stack-pill">Streamlit</span>
           <span class="stack-pill">AST Sandbox</span>
-          <span class="stack-pill">DeepEval</span>
+          <span class="stack-pill">Claude API</span>
           <span class="stack-pill">Docker</span>
         </div>
         <div class="arch-flow">
@@ -1015,10 +1015,10 @@
           <span class="arch-arrow">→</span>
           <span class="arch-node">Reporter</span>
         </div>
-        <p class="project-summary">A 7-node multi-agent LangGraph and Polars architecture that enforces programmatic statistical assumption verification and AST-sandboxed code execution prior to report synthesis.</p>
+        <p class="project-summary">A 7-node multi-agent LangGraph and Polars architecture that plans and executes 3-6 step statistical analyses with a human-in-the-loop approval checkpoint before code execution.</p>
         <ul class="project-bullets">
-          <li><strong>Self-Correcting Statistical Critic:</strong> Hybrid rule-based and semantic ChromaDB router selects from 60+ statistical specifications, while a Critic node audits Shapiro-Wilk normality results and forces non-parametric equivalents (e.g., t-test to Mann-Whitney U, ANOVA to Kruskal-Wallis + Dunn post-hoc).</li>
-          <li><strong>AST-Scanned Sandbox &amp; Grounded Synthesis:</strong> Validates generated Polars/SciPy code via static AST allowlisting inside an isolated Docker container and audits final narrative claims via DeepEval faithfulness checks.</li>
+          <li><strong>Self-Correcting Statistical Critic:</strong> Hybrid rule-based and semantic ChromaDB router selects from 60+ statistical specifications. A Critic node audits Shapiro-Wilk normality results, forcing non-parametric equivalents (e.g., ANOVA to Kruskal-Wallis + Dunn post-hoc) with a 3-retry limit.</li>
+          <li><strong>AST-Scanned Sandbox &amp; Grounded Synthesis:</strong> Sandboxed all LLM-generated code in an isolated Docker container with AST-level security scanning (blocking <code>os</code>, <code>subprocess</code>, <code>eval</code>, and sandbox escapes) and audited narrative claims via DeepEval faithfulness checks.</li>
         </ul>
         <div class="stat-row">
           <div class="stat-card">
@@ -1067,10 +1067,10 @@
           <span class="arch-arrow">→</span>
           <span class="arch-node">Power BI</span>
         </div>
-        <p class="project-summary">Grain-safe relational star-schema modeling and non-parametric inference pipeline across 99,441 e-commerce orders and 94,983 unique customers.</p>
+        <p class="project-summary">End-to-end analytics pipeline on 99,441 orders across 9 relational tables, featuring dimensional modeling and non-parametric inference.</p>
         <ul class="project-bullets">
-          <li><strong>Fan-Out-Safe Dimensional Modeling:</strong> Pre-aggregated multi-installment payment and review tables prior to joining onto order-item facts, resolving person-level entity aliasing (<code>customer_unique_id</code>) across 7 NTILE(5) RFM cohorts.</li>
-          <li><strong>Pre-Committed Hypothesis Testing:</strong> Evaluated fulfillment latency's impact on review scores controlling for Haversine seller-to-customer distance via Shapiro-Wilk auditing, stratified Mann-Whitney U testing, and multivariate OLS regression.</li>
+          <li><strong>RFM Segmentation &amp; Dashboarding:</strong> Modeled a star schema in PostgreSQL applying quintile-scored RFM segmentation across 94,983 customers. Shipped a 6-visual interactive Power BI dashboard translating findings into 5 stakeholder-ready recommendations.</li>
+          <li><strong>Pre-Committed Hypothesis Testing:</strong> Isolated delivery time's effect on customer satisfaction independent of Haversine distance. Using the Mann-Whitney U test (due to non-normality confirmed by Shapiro-Wilk), fast-delivery orders scored significantly higher (4.31 vs 3.75, p&lt;0.001).</li>
         </ul>
         <div class="stat-row">
           <div class="stat-card">
@@ -1153,50 +1153,50 @@
     </div>
     <div class="skills-grid">
       <div class="skill-card">
-        <div class="skill-cat">Machine Learning &amp; AI</div>
+        <div class="skill-cat">Machine &amp; Deep Learning</div>
         <div class="skill-tags">
-          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">PyTorch / TensorFlow</span>
           <span class="skill-tag">Scikit-learn &amp; XGBoost</span>
-          <span class="skill-tag">Adversarial ML Red-Teaming</span>
-          <span class="skill-tag">Ollama (Local LLMs)</span>
-          <span class="skill-tag">SHAP / Optuna</span>
-          <span class="skill-tag">UCB1 Multi-Armed Bandits</span>
+          <span class="skill-tag">Optuna / SHAP</span>
+          <span class="skill-tag">SMOTE / Cross-Validation</span>
+          <span class="skill-tag">Ensemble Methods</span>
+          <span class="skill-tag">Transformers / CNNs</span>
         </div>
       </div>
 
       <div class="skill-card">
-        <div class="skill-cat">Data Science &amp; Inference</div>
+        <div class="skill-cat">LLM &amp; Agentic Systems</div>
         <div class="skill-tags">
-          <span class="skill-tag">Polars</span>
-          <span class="skill-tag">SciPy &amp; statsmodels</span>
-          <span class="skill-tag">Non-Parametric Testing</span>
-          <span class="skill-tag">Shapiro-Wilk Normality Gating</span>
-          <span class="skill-tag">Wilson Score Intervals</span>
-          <span class="skill-tag">Power BI</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-cat">Data Engineering &amp; Systems</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">SQL (PostgreSQL Star Schemas)</span>
-          <span class="skill-tag">Docker &amp; Docker Compose</span>
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">C / C++</span>
-          <span class="skill-tag">Git &amp; Linux</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-cat">LLM Architectures &amp; Testing</div>
-        <div class="skill-tags">
-          <span class="skill-tag">LangGraph</span>
-          <span class="skill-tag">DeepEval (Faithfulness Auditing)</span>
-          <span class="skill-tag">ChromaDB (Semantic Routing)</span>
-          <span class="skill-tag">AST Static Sandboxing</span>
+          <span class="skill-tag">LangGraph / LangChain</span>
+          <span class="skill-tag">Anthropic Claude API</span>
+          <span class="skill-tag">ChromaDB / RAG</span>
+          <span class="skill-tag">DeepEval</span>
+          <span class="skill-tag">LLM Security / Red-Teaming</span>
           <span class="skill-tag">Model Context Protocol (MCP)</span>
-          <span class="skill-tag">pytest (190+ Automated Tests)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Data Engineering &amp; Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL / SQL</span>
+          <span class="skill-tag">Polars / Pandas</span>
+          <span class="skill-tag">Statistical Testing (scipy)</span>
+          <span class="skill-tag">Power BI / Tableau</span>
+          <span class="skill-tag">EDA &amp; Feature Engineering</span>
+          <span class="skill-tag">ETL &amp; Dimensional Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-cat">Tools &amp; Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python / C++</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">FastAPI / Streamlit</span>
+          <span class="skill-tag">pytest (Unit Testing)</span>
+          <span class="skill-tag">MLflow</span>
+          <span class="skill-tag">Git &amp; Linux</span>
         </div>
       </div>
     </div>
